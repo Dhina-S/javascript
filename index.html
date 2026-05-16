@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple E-Commerce Website</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+    }
+
+    header{
+      background:#222;
+      color:#fff;
+      padding:15px;
+      text-align:center;
+      font-size:24px;
+    }
+
+    .cart{
+      position:fixed;
+      top:20px;
+      right:20px;
+      background:#ff9800;
+      color:white;
+      padding:10px 15px;
+      border-radius:8px;
+      font-weight:bold;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+      padding:30px;
+    }
+
+    .product{
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      text-align:center;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .product img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+      border-radius:10px;
+    }
+
+    .product h3{
+      margin:15px 0 10px;
+    }
+
+    .price{
+      color:green;
+      font-size:20px;
+      margin-bottom:10px;
+    }
+
+    button{
+      padding:10px 20px;
+      border:none;
+      background:#2196f3;
+      color:white;
+      border-radius:5px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#0b7dda;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    My E-Commerce Store
+  </header>
+
+  <div class="cart">
+    Cart: <span id="cart-count">0</span>
+  </div>
+
+  <section class="products" id="product-list">
+
+  </section>
+
+  <script>
+    const products = [
+      {
+        id:1,
+        name:"Headphones",
+        price:1500,
+        image:"https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?w=500"
+      },
+      {
+        id:2,
+        name:"Smart Watch",
+        price:2500,
+        image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+      },
+      {
+        id:3,
+        name:"Shoes",
+        price:3000,
+        image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+      },
+      {
+        id:4,
+        name:"Laptop",
+        price:45000,
+        image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"
+      }
+    ];
+
+    let cart = 0;
+
+    const productList = document.getElementById("product-list");
+    const cartCount = document.getElementById("cart-count");
+
+    function displayProducts(){
+      products.forEach(product => {
+        const productCard = document.createElement("div");
+        productCard.classList.add("product");
+
+        productCard.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <h3>${product.name}</h3>
+          <div class="price">₹${product.price}</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        `;
+
+        productList.appendChild(productCard);
+      });
+    }
+
+    function addToCart(){
+      cart++;
+      cartCount.innerText = cart;
+    }
+
+    displayProducts();
+  </script>
+
+</body>
+</html>
